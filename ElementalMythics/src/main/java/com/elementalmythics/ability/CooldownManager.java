@@ -1,3 +1,4 @@
+
 package com.elementalmythics.ability;
 
 import com.elementalmythics.data.DataStore;
@@ -27,12 +28,14 @@ public final class CooldownManager {
         return data.counter(player, key, fallback);
     }
 
-    public void counter(UUID player, String key, int value) {
+    public void setCounter(UUID player, String key, int value) {
         data.setCounter(player, key, value);
     }
 
     public String formatRemaining(UUID player, String key) {
         long seconds = Math.max(1, (remainingMillis(player, key) + 999) / 1000);
-        return seconds >= 60 ? (seconds / 60) + "m " + (seconds % 60) + "s" : seconds + "s";
+        return seconds >= 60
+                ? (seconds / 60) + "m " + (seconds % 60) + "s"
+                : seconds + "s";
     }
 }
